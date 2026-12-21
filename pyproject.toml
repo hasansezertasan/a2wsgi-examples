@@ -48,7 +48,7 @@ check = [
   "mypy==2.4.0",
   "pyrefly==1.3.0",
   "pyright==1.1.414",
-  "ruff==0.16.10",
+  "ruff==0.17.8",
   "slotscheck==0.21.0",
   "taplo==0.9.3",
   "ty==0.0.80",
@@ -118,8 +118,8 @@ convention = "pep257"
 # Example apps mirror each framework's required handler signatures, so unused
 # parameters and mandatory-but-sync `async` handlers are intentional.
 "src/app/applications/*" = [
-  "unused-function-argument", # Unused function argument (ASGI/WSGI/framework signatures)
-  "unused-method-argument", # Unused method argument (framework handler signatures)
+  "unused-function-parameter", # Unused function argument (ASGI/WSGI/framework signatures)
+  "unused-method-parameter", # Unused method argument (framework handler signatures)
   "unused-async", # Unused `async` (framework handlers must be coroutines)
 ]
 

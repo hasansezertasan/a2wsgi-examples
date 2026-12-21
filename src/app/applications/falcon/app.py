@@ -6,7 +6,7 @@ import falcon
 class HelloResource:
     """Resource for Falcon application."""
 
-    def on_get(self, req: falcon.Request, resp: falcon.Response) -> None:  # ruff:ignore[no-self-use]
+    def on_get(self, req: falcon.Request, resp: falcon.Response) -> None:  # ruff:ignore[unused-self]
         """Handle GET request."""
         resp.media = {"message": "Hello falcon"}
 

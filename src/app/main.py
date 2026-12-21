@@ -85,7 +85,7 @@ app = FastAPI(
 )
 app.add_middleware(
     SessionMiddleware,
-    secret_key="demo-secret-key-not-for-production",  # ruff:ignore[hardcoded-password-func-arg]
+    secret_key="demo-secret-key-not-for-production",  # ruff:ignore[hardcoded-password-argument]
 )
 app.mount(
     path="/aiohttp",
