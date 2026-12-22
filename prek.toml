@@ -62,10 +62,20 @@ hooks = [
   ], require_serial = true },
 ]
 
+# Like ruff, typos runs from `uv.lock` (the `check` group) so the hook and
+# `tox -e style` share one version.
 [[repos]]
-repo = "https://github.com/crate-ci/typos"
-rev = "v1.53.0"
-hooks = [{ id = "typos" }]
+repo = "local"
+hooks = [
+  { id = "typos", name = "typos", entry = "uv run --locked typos --write-changes --force-exclude", language = "system", types = [
+    "text",
+  ], stages = [
+    "pre-commit",
+    "pre-merge-commit",
+    "pre-push",
+    "manual",
+  ] },
+]
 
 # zizmor statically audits the GitHub Actions workflows for security issues. This
 # hook is the blocking gate; .github/workflows/zizmor.yml uploads findings to the
