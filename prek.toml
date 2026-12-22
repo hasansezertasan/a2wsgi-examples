@@ -87,7 +87,7 @@ hooks = [{ id = "zizmor" }]
 
 [[repos]]
 repo = "https://github.com/commitizen-tools/commitizen"
-rev = "v4.20.6"
+rev = "v4.21.0"
 hooks = [
   { id = "commitizen" },
   { id = "commitizen-branch", stages = ["pre-push"] },
