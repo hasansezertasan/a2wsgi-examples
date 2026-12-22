@@ -43,10 +43,24 @@ repo = "https://github.com/astral-sh/uv-pre-commit"
 rev = "0.14.0"
 hooks = [{ id = "uv-lock" }]
 
+# Ruff runs from `uv.lock` (the `check` group), not from ruff-pre-commit, so the
+# hook and `tox -e style` always use the same version. A separate `rev` here would
+# drift from the lockfile in its own Renovate PR and fail on renamed rules.
 [[repos]]
-repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.8"
-hooks = [{ id = "ruff-check" }, { id = "ruff-format" }]
+repo = "local"
+hooks = [
+  { id = "ruff-check", name = "ruff check", entry = "uv run --locked ruff check --force-exclude", language = "system", types_or = [
+    "python",
+    "pyi",
+    "jupyter",
+  ], require_serial = true },
+  { id = "ruff-format", name = "ruff format", entry = "uv run --locked ruff format --force-exclude", language = "system", types_or = [
+    "python",
+    "pyi",
+    "jupyter",
+    "markdown",
+  ], require_serial = true },
+]
 
 [[repos]]
 repo = "https://github.com/crate-ci/typos"
