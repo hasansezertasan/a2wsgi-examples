@@ -43,7 +43,7 @@ dev = [
   { include-group = "test" },
 ]
 check = [
-  "actionlint-py==1.7.12.24",
+  "actionlint-py==1.7.12.25",
   "google-yamlfmt==0.21.0",
   "mypy==2.4.0",
   "pyrefly==1.3.0",
